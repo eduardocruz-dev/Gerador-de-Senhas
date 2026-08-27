@@ -36,6 +36,22 @@ python app.py
 O banco e a chave de criptografia são criados automaticamente na primeira
 execução.
 
+## Criar o executável Windows
+
+Com o ambiente virtual ativado, instale o PyInstaller e execute o script de
+build a partir da raiz do projeto:
+
+```powershell
+python -m pip install pyinstaller
+python build.py
+```
+
+O executável será criado em `dist/GeradorSenhas.exe`. O processo inclui a
+pasta `interface/`, mas não inclui `database/`, o banco, a chave ou os logs.
+Esses arquivos são criados ou usados ao lado do executável em tempo de
+execução. As pastas `build/` e `dist/` são artefatos locais e não devem ser
+versionadas.
+
 ## Como usar
 
 1. Abra a aba **Gerador de Senhas**.
@@ -89,11 +105,13 @@ app.py                    # Ponto de entrada e inicialização do banco
 view/gerador.py           # Janela principal e regras da interface
 database/database.py      # SQLite, CRUD e criptografia Fernet
 components/components.py  # Caixas de mensagem e confirmação
+build.py                  # Geração do executável com PyInstaller
 interface/ui/main.ui     # Layout visual criado no Qt Designer
 interface/main.py         # Interface Python gerada a partir do .ui
 interface/icons/          # Ícones usados pela aplicação
 requirements.txt          # Dependências de execução
 pyproject.toml            # Metadados e dependências do projeto
+tests/                    # Testes de criptografia e build
 ```
 
 ### Fluxo principal
@@ -106,15 +124,23 @@ protegida e recuperada pelo DPAPI do Windows.
 
 ## Desenvolvimento
 
+Para executar os testes automatizados:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
 Para verificar se os módulos Python compilam sem erros:
 
 ```powershell
-python -m compileall app.py components database interface view
+python -m compileall app.py build.py components database interface view tests
 ```
 
-O projeto ainda não possui uma suíte automatizada de testes; a validação
-principal é abrir o aplicativo e testar a geração, o salvamento, a pesquisa, a
-edição, a cópia e a exclusão de um registro de teste.
+Os testes cobrem a proteção DPAPI da chave Fernet, a recuperação de senhas
+após reabrir o banco, a migração de chaves antigas e a limpeza segura dos
+artefatos de build. Também é recomendável abrir o aplicativo e testar a
+geração, o salvamento, a pesquisa, a edição, a cópia e a exclusão de um
+registro de teste.
 
 Se o layout for alterado no Qt Designer, edite `interface/ui/main.ui` e gere
 novamente `interface/main.py`:

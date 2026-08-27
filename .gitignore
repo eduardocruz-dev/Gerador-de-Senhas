@@ -7,7 +7,6 @@ dist/
 graphify-out/
 wheels/
 *.egg-info
-build.py
 gerador_senhas.log
 *.spec
 *.ico
