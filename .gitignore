@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+.codex/
+graphify-out/
+wheels/
+*.egg-info
+build.py
+gerador_senhas.log
+*.spec
+*.ico
+*.key
+*.toml
+teste_senhas.py
+uv.lock
+
+
+.venv
+*.db
