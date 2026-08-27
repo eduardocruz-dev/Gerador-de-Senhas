@@ -148,3 +148,8 @@ novamente `interface/main.py`:
 ```powershell
 pyside6-uic interface/ui/main.ui -o interface/main.py
 ```
+
+## Licença
+
+Este projeto está licenciado sob a licença MIT. Consulte o arquivo
+[`LICENSE`](LICENSE) para ver os termos completos.
